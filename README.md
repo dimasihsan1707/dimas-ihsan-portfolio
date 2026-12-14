@@ -1,21 +1,35 @@
-# Dimas Ihsan Pangestu — Portfolio Website
+# Dimas Ihsan Pangestu — Portfolio
 
-A responsive dark-premium personal portfolio starter.
+Website portfolio bilingual (English headings, Indonesian descriptions) dengan tema Executive Ivory, Midnight Navy, Champagne Gold.
 
-## Preview locally
-1. Extract the ZIP.
-2. Open `index.html` in a browser.
-3. Internet connection is needed for the Google Fonts import; the site otherwise works locally.
+## Isi
+- `index.html`: public portfolio (read-only)
+- `admin.html`: login admin dan pengelolaan foto, CV, project
+- `assets/`: foto profil berlatar cream dan dokumentasi aktivitas
+- `supabase-config.js`: konfigurasi Supabase (isi sendiri)
+- `SETUP-SUPABASE.sql`: tabel, bucket, dan kebijakan akses RLS
 
-## Before publishing
-Update these placeholders in `index.html`:
-- `hello@example.com` with your public contact email.
-- Instagram, LinkedIn, and Email links in the `.social-links` section.
-- Add your chosen profile photo and real project screenshots when ready.
-- Review every experience/project detail and dates before making the site public.
+## Jalankan lokal
+Buka folder menggunakan VS Code dan jalankan dengan Live Server.
 
-## Deploy
-You can publish this static site using GitHub Pages, Netlify, or Vercel. Upload the three files while preserving their names and folder structure.
+## Hubungkan Supabase
+1. Buat project di Supabase.
+2. Buka Authentication > Providers > Email, aktifkan Email/Password.
+3. Nonaktifkan sign-up publik. Buat satu user owner melalui Authentication > Users > Add user.
+4. Buka SQL Editor dan jalankan isi `SETUP-SUPABASE.sql`.
+5. Salin UUID user owner, lalu jalankan query INSERT admin di bagian paling bawah SQL dengan UUID tersebut.
+6. Buka Project Settings > API. Salin Project URL dan anon/public key.
+7. Isi `supabase-config.js` dengan Project URL dan anon/public key. Jangan pernah memasukkan `service_role` key ke frontend.
+8. Deploy folder ini ke GitHub dan hubungkan repo ke Vercel.
 
-## Privacy note
-This starter intentionally does not include private customer data, internal bank reports, personal phone numbers, or confidential employer materials. Keep project case studies anonymized and approved for public sharing.
+## Admin
+- Buka `/admin.html`, login dengan email/password user owner.
+- Upload foto profil, CV PDF, dan tambahkan project.
+- Public visitors hanya dapat membaca konten yang dipublikasikan.
+- Akses tulis dibatasi melalui Row Level Security dan daftar UUID admin di tabel `portfolio_admins`.
+
+## Catatan keamanan & publikasi
+- Jangan unggah screenshot dashboard BNI yang masih memperlihatkan data internal, nama nasabah, target, pipeline, atau informasi nonpublik. Dashboard project saat ini ditampilkan sebagai visual konsep generik; screenshot asli belum dipasang.
+- Pastikan izin publikasi foto rekan kerja dan dokumentasi acara sudah diperoleh.
+- CV dan foto yang diunggah melalui admin akan menjadi publik setelah dipublikasikan.
+- File `supabase-config.js` hanya boleh berisi Project URL dan anon/public key. Jangan pernah menyimpan password atau service_role key di repositori.
