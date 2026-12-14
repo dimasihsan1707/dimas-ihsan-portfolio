@@ -1,2 +1,3 @@
-window.SUPABASE_URL = "https://qacllqdurbgrhfypnwij.supabase.co";
-window.SUPABASE_ANON_KEY = "sb_publishable_LUfI8wlfgHWTbOo2M4h_8g_UvVqutZZ";
+// Isi setelah membuat project Supabase. Jangan pernah menaruh service_role key di file frontend.
+window.SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+window.SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_PUBLIC_KEY";

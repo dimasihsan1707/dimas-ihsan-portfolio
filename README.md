@@ -33,3 +33,14 @@ Buka folder menggunakan VS Code dan jalankan dengan Live Server.
 - Pastikan izin publikasi foto rekan kerja dan dokumentasi acara sudah diperoleh.
 - CV dan foto yang diunggah melalui admin akan menjadi publik setelah dipublikasikan.
 - File `supabase-config.js` hanya boleh berisi Project URL dan anon/public key. Jangan pernah menyimpan password atau service_role key di repositori.
+
+
+## Mengaktifkan Gallery Management
+1. Setelah mengunggah versi website terbaru ke GitHub, buka Supabase SQL Editor.
+2. Jalankan seluruh isi `GALLERY-SETUP.sql` satu kali.
+3. Buka `/admin.html`, login dengan akun owner.
+4. Di bagian **Professional Activities Gallery**, tambahkan dokumentasi: judul, deskripsi, foto, dan urutan tampil.
+5. Foto akan muncul di website publik setelah tersimpan dan berstatus Published.
+6. Gunakan tombol Edit, Unpublish/Publish, dan Delete untuk mengelola dokumentasi.
+
+Gallery memakai bucket `portfolio-media` yang sudah ada. Tidak perlu membuat bucket baru.

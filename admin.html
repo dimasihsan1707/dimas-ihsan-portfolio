@@ -2,4 +2,22 @@
 <div id="dashboardView" hidden><div class="admin-top"><div><p class="eyebrow">CONTENT MANAGEMENT</p><h1>Portfolio Admin</h1><p class="muted-text" id="adminEmail"></p></div><button id="logout" class="admin-btn secondary">Logout</button></div>
 <div class="admin-grid"><section class="admin-card"><h2>Profile Photo</h2><p>Ganti foto profil yang tampil di halaman utama.</p><input type="file" id="photoFile" accept="image/*"><button class="admin-btn" id="uploadPhoto">Upload & Publish Photo</button><p class="message" id="photoMessage"></p></section>
 <section class="admin-card"><h2>Curriculum Vitae</h2><p>Upload CV PDF terbaru. Pengunjung dapat mengunduh CV yang dipublikasikan.</p><input type="file" id="cvFile" accept="application/pdf"><button class="admin-btn" id="uploadCv">Upload & Publish CV</button><p class="message" id="cvMessage"></p><a id="cvCurrent" target="_blank" rel="noreferrer"></a></section>
-<section class="admin-card wide"><h2>Tambah Project</h2><form id="projectForm"><label>Judul project<input id="projectTitle" required maxlength="90"></label><label>Kategori<input id="projectCategory" maxlength="60" placeholder="Business Intelligence"></label><label>Deskripsi<textarea id="projectDescription" required rows="3"></textarea></label><label>Gambar project (opsional)<input type="file" id="projectImage" accept="image/*"></label><button class="admin-btn" type="submit">Save Project</button><p class="message" id="projectMessage"></p></form><div id="projectList"></div></section></div><p class="admin-footnote">Perubahan konten disimpan di Supabase. Pastikan hanya akun owner yang dibuat di Supabase Auth dan jangan membagikan kredensial admin.</p></div></section></main><script src="supabase-config.js"></script><script src="admin.js"></script></body></html>
+<section class="admin-card wide"><h2>Tambah Project</h2><form id="projectForm"><label>Judul project<input id="projectTitle" required maxlength="90"></label><label>Kategori<input id="projectCategory" maxlength="60" placeholder="Business Intelligence"></label><label>Deskripsi<textarea id="projectDescription" required rows="3"></textarea></label><label>Gambar project (opsional)<input type="file" id="projectImage" accept="image/*"></label><button class="admin-btn" type="submit">Save Project</button><p class="message" id="projectMessage"></p></form><div id="projectList"></div></section>
+<section class="admin-card wide gallery-admin">
+  <h2>Professional Activities Gallery</h2>
+  <p>Kelola dokumentasi kegiatan yang tampil pada website publik. Kamu bisa menambah, mengedit, mengurutkan, dan mengatur status publikasi.</p>
+  <form id="galleryForm">
+    <input type="hidden" id="galleryId">
+    <label>Judul kegiatan<input id="galleryTitle" required maxlength="100" placeholder="Contoh: 1-on-1 Meeting"></label>
+    <label>Deskripsi singkat<textarea id="galleryDescription" required rows="2" maxlength="240" placeholder="Tuliskan konteks kegiatan secara singkat."></textarea></label>
+    <label>Foto kegiatan<input type="file" id="galleryImage" accept="image/*"></label>
+    <label>Urutan tampil<input type="number" id="galleryOrder" min="1" value="1"></label>
+    <div class="gallery-form-actions">
+      <button class="admin-btn" type="submit" id="gallerySave">Add Activity</button>
+      <button class="admin-btn secondary" type="button" id="galleryCancel" hidden>Cancel Edit</button>
+    </div>
+    <p class="message" id="galleryMessage"></p>
+  </form>
+  <div id="galleryList" class="gallery-admin-list"></div>
+</section>
+</div><p class="admin-footnote">Perubahan konten disimpan di Supabase. Pastikan hanya akun owner yang dibuat di Supabase Auth dan jangan membagikan kredensial admin.</p></div></section></main><script src="supabase-config.js"></script><script src="admin.js"></script></body></html>
