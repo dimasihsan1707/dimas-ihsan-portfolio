@@ -1,178 +1,46 @@
 const ready=window.SUPABASE_URL?.startsWith("https://")&&window.SUPABASE_ANON_KEY&&window.supabase;
 const loginView=document.getElementById("loginView"),dash=document.getElementById("dashboardView"),msg=document.getElementById("loginMessage");
-let client=null,user=null;
-if(ready){
-  client=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_ANON_KEY);
-  client.auth.getSession().then(({data})=>{if(data.session)showDashboard(data.session.user);});
-}else msg.textContent="Supabase belum dikonfigurasi. Periksa supabase-config.js.";
+let client=null,siteContent=null;
+const sections=[
+ ["profile","Profile & Hero","Data identitas, headline, intro, tombol, dan quick facts."],
+ ["introStrip","Intro Strip","Kalimat pengantar di antara profile dan About."],
+ ["about","About Me","Judul dan paragraf perkenalan."],
+ ["experience","Professional Experience","Pengalaman kerja dan tanggung jawab."],
+ ["expertise","Expertise & Skills","Kategori dan deskripsi kompetensi."],
+ ["projects","Selected Projects","Project portfolio, deskripsi, tools, dan URL gambar."],
+ ["activities","Professional Activities Heading","Judul dan pengantar galeri kegiatan."],
+ ["education","Education & Credentials","Pendidikan, IPK, mata kuliah, sertifikasi, dan penghargaan."],
+ ["contact","Contact & Social Media","Deskripsi, email, LinkedIn, Instagram, footer."],
+ ["navigation","Navigation Labels","Label menu navigasi."]
+];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+if(ready){client=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_ANON_KEY);client.auth.getSession().then(({data})=>{if(data.session)showDashboard(data.session.user);});}else msg.textContent="Supabase belum dikonfigurasi. Periksa supabase-config.js.";
+function showDashboard(u){loginView.hidden=true;dash.hidden=false;document.getElementById("adminEmail").textContent=u.email||"";loadContent();loadAssets();loadGallery();}
+document.getElementById("loginForm").addEventListener("submit",async e=>{e.preventDefault();if(!client){msg.textContent="Konfigurasi Supabase belum diisi.";return;}msg.textContent="Memeriksa akses...";const {data,error}=await client.auth.signInWithPassword({email:document.getElementById("email").value,password:document.getElementById("password").value});if(error){msg.textContent=error.message;return;}showDashboard(data.user);});
+document.getElementById("logout").onclick=async()=>{await client.auth.signOut();location.reload();};
+async function uploadPublicFile(file,path){if(!file)throw Error("Pilih file terlebih dahulu.");const {error}=await client.storage.from("portfolio-media").upload(path,file,{upsert:true,contentType:file.type});if(error)throw error;return client.storage.from("portfolio-media").getPublicUrl(path).data.publicUrl;}
+async function uploadAsset(file,path,kind){const url=await uploadPublicFile(file,path);const {error}=await client.from("site_assets").upsert({asset_key:kind,public_url:url,updated_at:new Date().toISOString()},{onConflict:"asset_key"});if(error)throw error;return url;}
+async function loadAssets(){const {data}=await client.from("site_assets").select("*");const cv=data?.find(x=>x.asset_key==="cv");if(cv){const a=document.getElementById("cvCurrent");a.href=cv.public_url;a.textContent="Buka CV yang sedang dipublikasikan ↗";}}
+document.getElementById("uploadPhoto").onclick=async()=>{const m=document.getElementById("photoMessage");try{m.textContent="Mengunggah...";const f=document.getElementById("photoFile").files[0];await uploadAsset(f,"profile/profile-"+Date.now()+"-"+f.name.replace(/[^a-z0-9.]/gi,"-"),"profile_photo");m.textContent="Foto profil berhasil diperbarui.";}catch(e){m.textContent=e.message;}};
+document.getElementById("uploadCv").onclick=async()=>{const m=document.getElementById("cvMessage");try{m.textContent="Mengunggah...";const f=document.getElementById("cvFile").files[0];if(f?.type!=="application/pdf")throw Error("File harus PDF.");await uploadAsset(f,"documents/cv-"+Date.now()+".pdf","cv");m.textContent="CV berhasil diperbarui.";loadAssets();}catch(e){m.textContent=e.message;}};
 
-function showDashboard(u){
-  user=u;loginView.hidden=true;dash.hidden=false;
-  document.getElementById("adminEmail").textContent=u.email||"";
-  loadAssets();loadProjects();loadGallery();
+function humanize(k){return String(k).replace(/([A-Z])/g," $1").replace(/_/g," ").replace(/\b\w/g,c=>c.toUpperCase());}
+function setAt(root,path,value){let cur=root;for(let i=0;i<path.length-1;i++)cur=cur[path[i]];cur[path[path.length-1]]=value;}
+function makeEditor(key,value,path){
+ const wrap=document.createElement("div");wrap.className="visual-field";
+ const label=document.createElement("label");label.textContent=humanize(key);wrap.append(label);
+ if(Array.isArray(value)){
+  const list=document.createElement("div");list.className="visual-array";
+  value.forEach((item,i)=>{const card=document.createElement("div");card.className="visual-array-item";const head=document.createElement("div");head.className="visual-array-head";const t=document.createElement("b");t.textContent="Item "+(i+1);const rm=document.createElement("button");rm.type="button";rm.className="tiny-danger";rm.textContent="Hapus";rm.onclick=()=>{value.splice(i,1);renderEditors();};head.append(t,rm);card.append(head);card.append(makeObject(item,path.concat(i)));list.append(card);});
+  const add=document.createElement("button");add.type="button";add.className="admin-btn secondary add-item";add.textContent="+ Tambah item";add.onclick=()=>{let sample=value.length?JSON.parse(JSON.stringify(value[0])):{};if(Array.isArray(sample))sample=[];else if(sample&&typeof sample==="object")Object.keys(sample).forEach(k=>sample[k]=typeof sample[k]==="number"?0:"");else sample="";value.push(sample);renderEditors();};wrap.append(list,add);
+ }else if(value&&typeof value==="object"){wrap.append(makeObject(value,path));}
+ else{const multiline=(String(value??"").length>90)||/description|intro|paragraph|bullets|text/i.test(key);const input=multiline?document.createElement("textarea"):document.createElement("input");input.value=value??"";if(!multiline&&typeof value==="number")input.type="number";input.addEventListener("input",()=>setAt(siteContent,path,input.type==="number"?Number(input.value):input.value));wrap.append(input);}
+ return wrap;
 }
-document.getElementById("loginForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  if(!client){msg.textContent="Konfigurasi Supabase belum diisi.";return;}
-  msg.textContent="Memeriksa akses...";
-  const {data,error}=await client.auth.signInWithPassword({
-    email:document.getElementById("email").value,
-    password:document.getElementById("password").value
-  });
-  if(error){msg.textContent=error.message;return;}
-  showDashboard(data.user);
-});
-document.getElementById("logout").onclick=async()=>{await client.auth.signOut();location.reload()};
-
-async function uploadPublicFile(file,path){
-  if(!file)throw Error("Pilih file terlebih dahulu.");
-  const {error}=await client.storage.from("portfolio-media").upload(path,file,{upsert:true,contentType:file.type});
-  if(error)throw error;
-  return client.storage.from("portfolio-media").getPublicUrl(path).data.publicUrl;
-}
-async function uploadFile(file,path,kind){
-  const publicUrl=await uploadPublicFile(file,path);
-  const {error}=await client.from("site_assets").upsert(
-    {asset_key:kind,public_url:publicUrl,updated_at:new Date().toISOString()},
-    {onConflict:"asset_key"}
-  );
-  if(error)throw error;
-  return publicUrl;
-}
-async function loadAssets(){
-  const {data,error}=await client.from("site_assets").select("*");
-  if(error)return;
-  const cv=data?.find(x=>x.asset_key==="cv"),a=document.getElementById("cvCurrent");
-  if(cv){a.href=cv.public_url;a.textContent="Open currently published CV ↗";}
-}
-document.getElementById("uploadPhoto").onclick=async()=>{
-  const m=document.getElementById("photoMessage");
-  try{
-    m.textContent="Uploading...";
-    const f=document.getElementById("photoFile").files[0];
-    const ext=f?.name.split(".").pop()||"jpg";
-    await uploadFile(f,"profile/profile-"+Date.now()+"."+ext,"profile_photo");
-    m.textContent="Foto profil berhasil dipublikasikan. Refresh halaman utama untuk melihat.";
-  }catch(e){m.textContent=e.message;}
-};
-document.getElementById("uploadCv").onclick=async()=>{
-  const m=document.getElementById("cvMessage");
-  try{
-    m.textContent="Uploading...";
-    const f=document.getElementById("cvFile").files[0];
-    if(f?.type!=="application/pdf")throw Error("File harus PDF.");
-    await uploadFile(f,"documents/cv-"+Date.now()+".pdf","cv");
-    m.textContent="CV berhasil dipublikasikan.";loadAssets();
-  }catch(e){m.textContent=e.message;}
-};
-
-document.getElementById("projectForm").addEventListener("submit",async e=>{
-  e.preventDefault();const m=document.getElementById("projectMessage");
-  try{
-    m.textContent="Saving...";let image_url=null;
-    const f=document.getElementById("projectImage").files[0];
-    if(f)image_url=await uploadPublicFile(f,"projects/"+Date.now()+"."+f.name.split(".").pop());
-    const {error}=await client.from("portfolio_projects").insert({
-      title:document.getElementById("projectTitle").value,
-      category:document.getElementById("projectCategory").value,
-      description:document.getElementById("projectDescription").value,
-      image_url,published:true
-    });
-    if(error)throw error;
-    e.target.reset();m.textContent="Project tersimpan.";loadProjects();
-  }catch(err){m.textContent=err.message;}
-});
-async function loadProjects(){
-  const box=document.getElementById("projectList");
-  const {data,error}=await client.from("portfolio_projects").select("*").order("created_at",{ascending:false});
-  if(error){box.textContent=error.message;return;}
-  box.innerHTML="<h3>Saved projects</h3>";
-  (data||[]).forEach(p=>{
-    const row=document.createElement("div");row.className="project-row";
-    const title=document.createElement("span");title.textContent=p.title+(p.published?" · Published":" · Draft");
-    const del=document.createElement("button");del.textContent="Delete";
-    del.onclick=async()=>{if(confirm("Hapus project ini?")){const {error}=await client.from("portfolio_projects").delete().eq("id",p.id);if(error)alert(error.message);loadProjects();}};
-    row.append(title,del);box.append(row);
-  });
-}
-
-/* Professional Activities Gallery */
-const galleryForm=document.getElementById("galleryForm");
-const galleryMessage=document.getElementById("galleryMessage");
-const galleryList=document.getElementById("galleryList");
-function resetGalleryForm(){
-  galleryForm.reset();document.getElementById("galleryId").value="";
-  document.getElementById("galleryOrder").value="1";
-  document.getElementById("gallerySave").textContent="Add Activity";
-  document.getElementById("galleryCancel").hidden=true;
-}
-document.getElementById("galleryCancel").onclick=resetGalleryForm;
-
-galleryForm.addEventListener("submit",async e=>{
-  e.preventDefault();
-  try{
-    galleryMessage.textContent="Menyimpan dokumentasi...";
-    const id=document.getElementById("galleryId").value;
-    const title=document.getElementById("galleryTitle").value.trim();
-    const description=document.getElementById("galleryDescription").value.trim();
-    const sort_order=Number(document.getElementById("galleryOrder").value)||1;
-    const file=document.getElementById("galleryImage").files[0];
-    let image_url=null;
-    if(file)image_url=await uploadPublicFile(file,"activities/"+Date.now()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"-"));
-    if(id){
-      const update={title,description,sort_order};
-      if(image_url)update.image_url=image_url;
-      const {error}=await client.from("portfolio_activities").update(update).eq("id",id);
-      if(error)throw error;
-      galleryMessage.textContent="Dokumentasi berhasil diperbarui.";
-    }else{
-      if(!image_url)throw Error("Pilih foto untuk kegiatan baru.");
-      const {error}=await client.from("portfolio_activities").insert({title,description,image_url,sort_order,published:true});
-      if(error)throw error;
-      galleryMessage.textContent="Dokumentasi baru berhasil ditambahkan.";
-    }
-    resetGalleryForm();loadGallery();
-  }catch(err){galleryMessage.textContent=err.message;}
-});
-
-async function loadGallery(){
-  galleryList.innerHTML="<div class='gallery-empty'>Memuat dokumentasi...</div>";
-  const {data,error}=await client.from("portfolio_activities").select("*").order("sort_order",{ascending:true}).order("created_at",{ascending:true});
-  if(error){galleryList.innerHTML="<div class='gallery-empty'>"+escapeHtml(error.message)+"</div>";return;}
-  galleryList.innerHTML="";
-  if(!data?.length){galleryList.innerHTML="<div class='gallery-empty'>Belum ada dokumentasi. Tambahkan foto kegiatan pertama melalui form di atas.</div>";return;}
-  data.forEach(item=>{
-    const row=document.createElement("article");row.className="gallery-admin-item";
-    const img=document.createElement("img");img.src=item.image_url;img.alt=item.title;
-    const info=document.createElement("div");
-    const title=document.createElement("h3");title.textContent=item.title;
-    const desc=document.createElement("p");desc.textContent=item.description;
-    const status=document.createElement("small");status.textContent=(item.published?"PUBLISHED":"UNPUBLISHED")+" · URUTAN "+item.sort_order;
-    info.append(title,desc,status);
-    const actions=document.createElement("div");actions.className="gallery-admin-actions";
-    const edit=document.createElement("button");edit.textContent="Edit";edit.className="primary";
-    edit.onclick=()=>{
-      document.getElementById("galleryId").value=item.id;
-      document.getElementById("galleryTitle").value=item.title;
-      document.getElementById("galleryDescription").value=item.description;
-      document.getElementById("galleryOrder").value=item.sort_order;
-      document.getElementById("gallerySave").textContent="Save Changes";
-      document.getElementById("galleryCancel").hidden=false;
-      galleryMessage.textContent="Mode edit: pilih foto baru hanya jika ingin mengganti foto lama.";
-      galleryForm.scrollIntoView({behavior:"smooth",block:"center"});
-    };
-    const toggle=document.createElement("button");toggle.textContent=item.published?"Unpublish":"Publish";
-    toggle.onclick=async()=>{
-      const {error}=await client.from("portfolio_activities").update({published:!item.published}).eq("id",item.id);
-      if(error)alert(error.message);loadGallery();
-    };
-    const del=document.createElement("button");del.textContent="Delete";del.className="danger";
-    del.onclick=async()=>{
-      if(!confirm("Hapus dokumentasi '"+item.title+"'?"))return;
-      const {error}=await client.from("portfolio_activities").delete().eq("id",item.id);
-      if(error)alert(error.message);loadGallery();
-    };
-    actions.append(edit,toggle,del);row.append(img,info,actions);galleryList.append(row);
-  });
-}
-function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function makeObject(obj,path){const box=document.createElement("div");box.className="visual-object";Object.entries(obj||{}).forEach(([k,v])=>box.append(makeEditor(k,v,path.concat(k))));return box;}
+function renderEditors(){const host=document.getElementById("contentEditors");host.innerHTML="";sections.forEach(([key,title,desc])=>{const card=document.createElement("section");card.className="admin-card cms-editor";const h=document.createElement("h2");h.textContent=title;const p=document.createElement("p");p.textContent=desc;const fields=makeObject(siteContent[key]||{},[key]);const row=document.createElement("div");row.className="cms-save-row";const btn=document.createElement("button");btn.className="admin-btn";btn.textContent="Simpan "+title;const status=document.createElement("span");status.className="message";btn.onclick=async()=>{try{status.textContent="Menyimpan...";const {error}=await client.from("portfolio_site_content").update({content:siteContent,updated_at:new Date().toISOString()}).eq("content_key","main");if(error)throw error;status.textContent="Tersimpan. Refresh website publik untuk melihat perubahan.";}catch(e){status.textContent=e.message;}};row.append(btn,status);card.append(h,p,fields,row);host.append(card);});}
+async function loadContent(){const host=document.getElementById("contentEditors");host.textContent="Memuat konten...";const {data,error}=await client.from("portfolio_site_content").select("*").eq("content_key","main").maybeSingle();if(error){host.textContent=error.message;return;}if(!data){host.textContent="CMS belum diinisialisasi. Jalankan FULL-CMS-SETUP.sql.";return;}siteContent=data.content;renderEditors();}
+function resetGallery(){document.getElementById("galleryForm").reset();document.getElementById("galleryId").value="";document.getElementById("galleryOrder").value="1";document.getElementById("gallerySave").textContent="Tambah Kegiatan";document.getElementById("galleryCancel").hidden=true;}
+document.getElementById("galleryCancel").onclick=resetGallery;
+document.getElementById("galleryForm").addEventListener("submit",async e=>{e.preventDefault();const m=document.getElementById("galleryMessage");try{m.textContent="Menyimpan...";const id=document.getElementById("galleryId").value,title=document.getElementById("galleryTitle").value.trim(),description=document.getElementById("galleryDescription").value.trim(),sort_order=Number(document.getElementById("galleryOrder").value)||1,file=document.getElementById("galleryImage").files[0];let image_url=null;if(file)image_url=await uploadPublicFile(file,"activities/"+Date.now()+"-"+file.name.replace(/[^a-z0-9._-]/gi,"-"));if(id){const update={title,description,sort_order};if(image_url)update.image_url=image_url;const {error}=await client.from("portfolio_activities").update(update).eq("id",id);if(error)throw error;}else{if(!image_url)throw Error("Pilih foto untuk kegiatan baru.");const {error}=await client.from("portfolio_activities").insert({title,description,image_url,sort_order,published:true});if(error)throw error;}m.textContent="Dokumentasi tersimpan.";resetGallery();loadGallery();}catch(err){m.textContent=err.message;}});
+async function loadGallery(){const box=document.getElementById("galleryList");box.innerHTML="Memuat...";const {data,error}=await client.from("portfolio_activities").select("*").order("sort_order").order("created_at");if(error){box.textContent=error.message;return;}box.innerHTML="";(data||[]).forEach(item=>{const row=document.createElement("article");row.className="gallery-admin-item";const img=document.createElement("img");img.src=item.image_url;const info=document.createElement("div"),h=document.createElement("h3"),p=document.createElement("p"),st=document.createElement("small");h.textContent=item.title;p.textContent=item.description;st.textContent=(item.published?"PUBLISHED":"DRAFT")+" · URUTAN "+item.sort_order;info.append(h,p,st);const actions=document.createElement("div");actions.className="gallery-admin-actions";const edit=document.createElement("button");edit.textContent="Edit";edit.onclick=()=>{document.getElementById("galleryId").value=item.id;document.getElementById("galleryTitle").value=item.title;document.getElementById("galleryDescription").value=item.description;document.getElementById("galleryOrder").value=item.sort_order;document.getElementById("gallerySave").textContent="Simpan Perubahan";document.getElementById("galleryCancel").hidden=false;};const toggle=document.createElement("button");toggle.textContent=item.published?"Unpublish":"Publish";toggle.onclick=async()=>{const {error}=await client.from("portfolio_activities").update({published:!item.published}).eq("id",item.id);if(error)alert(error.message);loadGallery();};const del=document.createElement("button");del.textContent="Hapus";del.className="danger";del.onclick=async()=>{if(confirm("Hapus dokumentasi ini?")){const {error}=await client.from("portfolio_activities").delete().eq("id",item.id);if(error)alert(error.message);loadGallery();}};actions.append(edit,toggle,del);row.append(img,info,actions);box.append(row);});}

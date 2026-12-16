@@ -1,0 +1,3 @@
+Portfolio CMS v3 — deploy update
+Selected Projects empty by default; Indonesian-first labels; scroll reveal enabled.
+Run UPDATE-CONTENT-DEFAULTS.sql once only if Supabase already contains the previous seeded content.

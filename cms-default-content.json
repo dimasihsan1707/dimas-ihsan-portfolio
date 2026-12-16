@@ -1,0 +1,178 @@
+{
+  "profile": {
+    "eyebrow": "PERSONAL PORTFOLIO · YOGYAKARTA, INDONESIA",
+    "name": "Dimas Ihsan",
+    "surname": "Pangestu Riyantara.",
+    "role": "Banking · Business Performance · Marketing · Data Analytics",
+    "intro": "Menghubungkan pemahaman bisnis, analisis data, dan komunikasi untuk mendukung pengambilan keputusan serta pengembangan bisnis yang lebih efektif.",
+    "ctaPrimary": "Lihat Pengalaman",
+    "ctaSecondary": "Hubungi Saya",
+    "portraitNote": "TERBUKA UNTUK KONEKSI PROFESIONAL",
+    "quickFacts": [
+      {
+        "value": "3.92/4.00",
+        "label": "IPK"
+      },
+      {
+        "value": "BNI",
+        "label": "Bergabung"
+      },
+      {
+        "value": "Bisnis",
+        "label": "& Analisis"
+      }
+    ]
+  },
+  "introStrip": {
+    "text": "Profesional dengan pengalaman di bidang perbankan, pemasaran, operasional bisnis, pendidikan, dan koordinasi kegiatan.",
+    "label": "01 — PROFIL"
+  },
+  "about": {
+    "label": "01 / TENTANG SAYA",
+    "heading": "Memahami bisnis",
+    "emphasis": "dan terus berkembang.",
+    "paragraphs": [
+      "Saya merupakan lulusan Agribisnis Universitas Muhammadiyah Yogyakarta dengan IPK 3,92/4,00. Latar belakang akademik membangun ketertarikan saya pada marketing analytics, financial management, managerial economics, business strategy, dan business planning.",
+      "Saat ini saya berkarier di Bank Negara Indonesia (BNI) – Regional Office 17, Yogyakarta sebagai Administrative Relationship Manager. Saya mendukung operasional bisnis, pengolahan data pipeline dan Dana Pihak Ketiga, penyusunan laporan performa, serta monitoring KPI untuk mendukung evaluasi dan pengambilan keputusan.",
+      "Pengalaman di bidang perbankan, pemasaran, pendidikan, dan organisasi membentuk pendekatan kerja yang analitis, adaptif, komunikatif, dan kolaboratif."
+    ]
+  },
+  "experience": {
+    "label": "02 / PENGALAMAN PROFESIONAL",
+    "heading": "Pengalaman kerja",
+    "emphasis": "dan kontribusi.",
+    "description": "Pengalaman kerja dan organisasi yang membentuk kemampuan lintas bidang.",
+    "items": [
+      {
+        "period": "JUN 2025 — PRESENT",
+        "title": "Administrative Relationship Manager",
+        "organization": "Bank Negara Indonesia (BNI) · Regional Office 17, Yogyakarta",
+        "bullets": [
+          "Mendukung Emerald Head dalam operasional bisnis, administrasi, monitoring performa, dan pelaksanaan strategi bisnis.",
+          "Mengumpulkan, mengolah, dan menganalisis data pipeline serta Dana Pihak Ketiga (tabungan, giro, dan deposito).",
+          "Menyusun laporan performa harian, bulanan, dan tahunan, KPI dashboard, serta laporan Fee-Based Income.",
+          "Memantau KPI ERM, EARM, dan PRM serta mendukung individual performance review dan strategi perbaikan.",
+          "Menyiapkan materi Morning Briefing, market updates, koordinasi kegiatan nasabah, dan proses administrasi."
+        ]
+      },
+      {
+        "period": "SEP 2024 — OCT 2024",
+        "title": "Marketing Analyst Staff Intern",
+        "organization": "Tamanhati Farm Indonesia · Tasikmalaya",
+        "bullets": [
+          "Mendukung aktivitas budidaya melon hidroponik dari penyemaian, pemeliharaan, hingga panen.",
+          "Mengembangkan aktivitas pemasaran produk pertanian dan program edukasi kepada konsumen serta mitra.",
+          "Menganalisis peluang pasar dan harga; CV mencatat kontribusi terhadap peningkatan profit bisnis sebesar 15%.",
+          "Mengembangkan kemitraan dengan 7 institusi pendidikan melalui proposal dan inisiatif kerja sama."
+        ]
+      },
+      {
+        "period": "FEB 2024 — JUN 2024",
+        "title": "Business Plan Co-Assistant Lecturer",
+        "organization": "Universitas Muhammadiyah Yogyakarta",
+        "bullets": [
+          "Mendampingi praktikum lapangan mingguan untuk 50+ mahasiswa per sesi selama 16 minggu.",
+          "Mengevaluasi 500+ tugas terkait perencanaan bisnis dan analisis kelayakan.",
+          "Memberikan masukan terhadap ide bisnis dan strategi yang berorientasi pasar."
+        ]
+      },
+      {
+        "period": "OCT 2023 — FEB 2024",
+        "title": "Marketing Co-Assistant Lecturer",
+        "organization": "Universitas Muhammadiyah Yogyakarta",
+        "bullets": [
+          "Mengevaluasi 500+ tugas dan laporan terkait konsep serta strategi pemasaran agribisnis.",
+          "Memimpin praktikum lapangan untuk 200+ mahasiswa terkait pemasaran produk pertanian.",
+          "Mendampingi pembelajaran market research, marketing strategy, dan product development."
+        ]
+      }
+    ]
+  },
+  "expertise": {
+    "label": "03 / KEAHLIAN & KETERAMPILAN",
+    "heading": "Keahlian yang saya miliki",
+    "emphasis": "dan terus saya kembangkan.",
+    "description": "Area kompetensi yang dikembangkan melalui pengalaman profesional, akademik, dan organisasi.",
+    "items": [
+      {
+        "number": "01",
+        "title": "Banking & Business Performance",
+        "description": "Operasional perbankan, pemantauan KPI, evaluasi kinerja, DPK, pemantauan pipeline, dan laporan fee-based income."
+      },
+      {
+        "number": "02",
+        "title": "Data Analysis & Reporting",
+        "description": "Microsoft Excel, rumus, Pivot Table, dashboard, SPSS, EViews, visualisasi data, dan laporan bisnis."
+      },
+      {
+        "number": "03",
+        "title": "Marketing & Business Development",
+        "description": "Strategi pemasaran, riset pasar, analisis pasar, pengembangan kemitraan, pemasaran digital, dan hubungan nasabah."
+      },
+      {
+        "number": "04",
+        "title": "Communication & Coordination",
+        "description": "Presentasi, koordinasi dengan berbagai pihak, pengelolaan acara, kerja sama tim, dan evaluasi kinerja."
+      }
+    ]
+  },
+  "projects": {
+    "label": "04 / PROJECT PILIHAN",
+    "heading": "Project yang",
+    "emphasis": "akan saya bagikan.",
+    "description": "Bagian ini akan diisi dengan project dan hasil pekerjaan yang siap dibagikan.",
+    "items": []
+  },
+  "activities": {
+    "label": "05 / AKTIVITAS PROFESIONAL",
+    "heading": "Aktivitas dan",
+    "emphasis": "pengalaman lainnya.",
+    "description": "Dokumentasi kegiatan profesional, koordinasi tim, dan keterlibatan dalam aktivitas bisnis."
+  },
+  "education": {
+    "label": "06 / PENDIDIKAN & SERTIFIKASI",
+    "heading": "Latar belakang",
+    "emphasis": "pendidikan.",
+    "degree": "Sarjana Pertanian — Agribisnis",
+    "institution": "Universitas Muhammadiyah Yogyakarta · Sep 2021 — Feb 2025",
+    "gpa": "3.92 / 4.00",
+    "honor": "IPK · Cum Laude",
+    "subjects": "Mata kuliah terkait: Analisis Pemasaran, Manajemen Keuangan, Ekonomi Manajerial, Akuntansi, Strategi Bisnis, Manajemen Agribisnis, dan Perencanaan Bisnis.",
+    "credentials": [
+      {
+        "label": "CERTIFICATION",
+        "value": "Agribusiness Marketing Manager — BNSP (2024)"
+      },
+      {
+        "label": "LANGUAGE",
+        "value": "TOEFL EPT · Score 483 (2024)"
+      },
+      {
+        "label": "ACHIEVEMENT",
+        "value": "National 4th Best Innovative Team & Supportive Team — Abdidaya Awards (2023)"
+      },
+      {
+        "label": "ORGANIZATION",
+        "value": "8 analytical articles published · 25% social media engagement increase"
+      }
+    ]
+  },
+  "contact": {
+    "label": "07 / KONTAK",
+    "heading": "Mari terhubung",
+    "emphasis": "dan berkolaborasi.",
+    "description": "Terbuka untuk koneksi profesional, pertukaran wawasan, kolaborasi, dan peluang di bidang bisnis, keuangan, analisis, serta inovasi digital.",
+    "email": "dimasihsan1707@gmail.com",
+    "linkedin": "https://linkedin.com/in/dimas-ihsan-pangestu-riyantara",
+    "instagram": "",
+    "footer": "DIMAS IHSAN PANGESTU RIYANTARA"
+  },
+  "navigation": {
+    "about": "Tentang Saya",
+    "experience": "Pengalaman",
+    "expertise": "Keahlian",
+    "projects": "Project",
+    "activities": "Aktivitas",
+    "contact": "Kontak"
+  }
+}
